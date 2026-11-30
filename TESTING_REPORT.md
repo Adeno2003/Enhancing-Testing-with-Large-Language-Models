@@ -21,9 +21,9 @@
 
 All sample dates below are hypothetical and assume availability only when explicitly stated. The requirements do not specify exact error wording, tax, payment, authentication, or how the UI displays confirmation.
 
-## Step 1 — Five test ideas (examples to review)
+## Step 1 — Five test ideas
 
-The assignment calls for five ideas developed independently before asking an LLM. The following five examples were prepared with ChatGPT, so they must not be described as work completed without AI.
+*Sample ideas for review, not independently written pre-LLM ideas.*
 
 | Requirement | Input or action | Expected result |
 |---|---|---|
@@ -33,7 +33,7 @@ The assignment calls for five ideas developed independently before asking an LLM
 | Check-in must occur before checkout | Enter check-in March 10, 2027 and checkout March 10, 2027. | The system shows an **invalid booking** error because the dates are equal. |
 | Every booked night must be available | Attempt March 10–12, 2027 when March 11 is unavailable. | The system shows an **unavailable** error and does not accept the reservation. |
 
-**Student review:** Check these ideas against the requirements and rewrite or replace them with the ideas you independently developed if your instructor requires a record of your pre-AI work.
+
 
 ## Step 2 — General prompt and complete AI response
 
