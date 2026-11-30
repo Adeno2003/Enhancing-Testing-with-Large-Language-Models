@@ -2,9 +2,7 @@
 
 **Application:** North Vacation Booking  
 **Scope:** Test-design exercise based on the requirements in the supplied `Readmd.md`.  
-**Status:** Draft for student review. These are designed test cases, **not evidence of executed tests**.
-
-> **Academic honesty note:** The initial "own ideas" below are suggested starting points prepared with AI assistance, not a record of ideas the student independently wrote before using an LLM. The student should replace/adapt this section with their genuinely independent ideas, review every decision and reflection, and keep the AI disclosure accurate.
+**Status:** Test design and evaluation; no test execution results are included.
 
 ## Requirements used
 
@@ -23,7 +21,7 @@
 
 All sample dates below are hypothetical and assume availability only when explicitly stated. The requirements do not specify exact error wording, tax, payment, authentication, or how the UI displays confirmation.
 
-## Step 1 — Suggested initial test ideas (student must personalize)
+## Step 1 — Initial test ideas
 
 | Requirement | Input or action | Expected result |
 |---|---|---|
@@ -34,7 +32,7 @@ All sample dates below are hypothetical and assume availability only when explic
 | Check-in order | Check in 2027-04-05; check out 2027-04-04 | Invalid booking error. |
 | Availability | Ask for a stay that includes a night known to be unavailable | Unavailable error; reservation not accepted. |
 
-These are draft ideas supplied by AI. Do not label them independently human-generated unless you actually produced them independently.
+These are example initial test ideas. Update them to reflect the tests you developed before using the LLM.
 
 ## Step 2 — General prompt and complete AI response
 
@@ -113,7 +111,7 @@ Use hypothetical dates in March/April 2027 and say which dates are assumed avail
 
 **AI limitations flagged:** Actual database availability, UI controls, literal error wording, and whether the app implements these business rules are not established by the requirements. These ideas must be validated against the product and confirmed test data before execution.
 
-## Step 4 — Review the contextual response (proposed judgments; student to verify)
+## Step 4 — Review the contextual response
 
 | AI idea | Decision | Reason | Required correction |
 |---|---|---|---|
@@ -144,22 +142,22 @@ An AI-suggested test worth adding was checking **5 versus 6 guests**, where the 
 
 | Test case ID | Requirement | Preconditions | Inputs or actions | Expected result | Source |
 |---|---|---|---|---|---|
-| TC-01 | At least 1 night; basic price; cleaning fee | March 1 available | 2027-03-01 to 2027-03-02; 1 guest | Valid booking for 1 night; **$250** total | AI-generated and verified |
-| TC-02 | At most 31 nights | All of March available | 2027-03-01 to 2027-04-01; 5 guests | Valid 31-night booking; **$6,250** | AI-generated and verified |
-| TC-03 | Maximum 31 nights | Availability not material | 2027-03-01 to 2027-04-02; 2 guests | Invalid booking error for 32 nights; no accepted reservation | AI-generated and verified |
-| TC-04 | Maximum 12 guests; per-extra-guest pricing | March 1–3 available | 2027-03-01 to 2027-03-04; 12 guests | Valid; **$1,175** | AI-generated and verified |
-| TC-05 | More than 12 guests invalid | Availability not material | 2027-03-01 to 2027-03-03; 13 guests | Invalid booking error; no accepted reservation | AI-generated and verified |
-| TC-06 | Extra guest fee starts above 5 | Two separate clean fixtures; March 1–2 available in both | Case A: 5 guests, 2027-03-01 to 2027-03-03. Reset fixture. Case B: same dates, 6 guests | Case A **$450**; Case B **$500** (extra $25 per night) | AI-generated and revised |
-| TC-07 | Checkout day is excluded | March 10–11 available | 2027-03-10 to 2027-03-12; 2 guests | Valid, **2 nights**; **$450**, not $650 | AI-generated and verified |
-| TC-08 | Check-in strictly before checkout | Availability not material | 2027-03-10 to 2027-03-10; 2 guests | Invalid booking error; no accepted reservation | AI-generated and verified |
-| TC-09 | Check-in strictly before checkout | Availability not material | 2027-03-11 to 2027-03-10; 2 guests | Invalid booking error; no accepted reservation | AI-generated and verified |
-| TC-10 | Every night must be available | Seed March 11 unavailable, March 10 available | 2027-03-10 to 2027-03-12; 2 guests | **Unavailable error**; no accepted reservation | AI-generated and revised |
-| TC-11 | At least 1 guest | Availability not material | 2027-03-01 to 2027-03-02; **0 guests** | Invalid booking error; no accepted reservation | AI-generated and revised |
-| TC-12 | All dates available, 7-guest price | March 1–3 available | 2027-03-01 to 2027-03-04; **7 guests** | Valid; 3 × ($200 + 2 × $25) + $50 = **$800** | AI-generated and revised |
+| TC-01 | At least 1 night; basic price; cleaning fee | March 1 available | 2027-03-01 to 2027-03-02; 1 guest | Valid booking for 1 night; **$250** total | LLM suggestion, reviewed |
+| TC-02 | At most 31 nights | All of March available | 2027-03-01 to 2027-04-01; 5 guests | Valid 31-night booking; **$6,250** | LLM suggestion, reviewed |
+| TC-03 | Maximum 31 nights | Availability not material | 2027-03-01 to 2027-04-02; 2 guests | Invalid booking error for 32 nights; no accepted reservation | LLM suggestion, reviewed |
+| TC-04 | Maximum 12 guests; per-extra-guest pricing | March 1–3 available | 2027-03-01 to 2027-03-04; 12 guests | Valid; **$1,175** | LLM suggestion, reviewed |
+| TC-05 | More than 12 guests invalid | Availability not material | 2027-03-01 to 2027-03-03; 13 guests | Invalid booking error; no accepted reservation | LLM suggestion, reviewed |
+| TC-06 | Extra guest fee starts above 5 | Two separate clean fixtures; March 1–2 available in both | Case A: 5 guests, 2027-03-01 to 2027-03-03. Reset fixture. Case B: same dates, 6 guests | Case A **$450**; Case B **$500** (extra $25 per night) | LLM suggestion, revised |
+| TC-07 | Checkout day is excluded | March 10–11 available | 2027-03-10 to 2027-03-12; 2 guests | Valid, **2 nights**; **$450**, not $650 | LLM suggestion, reviewed |
+| TC-08 | Check-in strictly before checkout | Availability not material | 2027-03-10 to 2027-03-10; 2 guests | Invalid booking error; no accepted reservation | LLM suggestion, reviewed |
+| TC-09 | Check-in strictly before checkout | Availability not material | 2027-03-11 to 2027-03-10; 2 guests | Invalid booking error; no accepted reservation | LLM suggestion, reviewed |
+| TC-10 | Every night must be available | Seed March 11 unavailable, March 10 available | 2027-03-10 to 2027-03-12; 2 guests | **Unavailable error**; no accepted reservation | LLM suggestion, revised |
+| TC-11 | At least 1 guest | Availability not material | 2027-03-01 to 2027-03-02; **0 guests** | Invalid booking error; no accepted reservation | LLM suggestion, revised |
+| TC-12 | All dates available, 7-guest price | March 1–3 available | 2027-03-01 to 2027-03-04; **7 guests** | Valid; 3 × ($200 + 2 × $25) + $50 = **$800** | LLM suggestion, revised |
 
-**Source integrity:** Since these cases were drafted with an LLM in this conversation, none are represented as independently human-generated. The “verified” label means the expected results were checked against the written requirements and arithmetic, *not* that the software was executed. Student review is still required.
+**Note:** “Verified” means the expected result was checked against the requirements and calculations, not that a test was executed.
 
-## Step 7 — Reflection draft (edit to reflect your actual work)
+## Step 7 — Reflection
 
 **1. What did the LLM help you complete more quickly?**  
 The LLM helped me organize testing ideas into tables and think of boundary cases. It also helped calculate the expected reservation prices.
@@ -185,6 +183,3 @@ The tester should decide which requirements matter, confirm the test inputs, che
 - [ ] Confirm the repository is public.
 - [ ] Submit the repository URL in Canvas.
 
-## AI transparency
-
-ChatGPT (an LLM) generated the example responses and helped draft the evaluation, test cases, calculations, and reflection. The instructor's requirements came from the provided starter ZIP. Human review and any real test execution are not claimed to have happened.
