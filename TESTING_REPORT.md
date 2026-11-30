@@ -21,18 +21,19 @@
 
 All sample dates below are hypothetical and assume availability only when explicitly stated. The requirements do not specify exact error wording, tax, payment, authentication, or how the UI displays confirmation.
 
-## Step 1 — Initial test ideas (review and replace with your own pre-LLM ideas)
+## Step 1 — Five test ideas (examples to review)
+
+The assignment calls for five ideas developed independently before asking an LLM. The following five examples were prepared with ChatGPT, so they must not be described as work completed without AI.
 
 | Requirement | Input or action | Expected result |
 |---|---|---|
-| Minimum stay | Check in 2027-03-01; check out 2027-03-02; 1 guest; nights available | Valid 1-night booking; total $250. |
-| Maximum stay | Check in 2027-03-01; check out 2027-04-01; 5 guests; nights available | Valid 31-night booking; total $6,250. |
-| Guest cap | 13 guests for 2 available nights | Invalid booking error; reservation not accepted. |
-| Extra guest fee | 7 guests for 3 available nights | Base $600 + guest fees $150 + cleaning $50 = $800. |
-| Check-in order | Check in 2027-04-05; check out 2027-04-04 | Invalid booking error. |
-| Availability | Ask for a stay that includes a night known to be unavailable | Unavailable error; reservation not accepted. |
+| A booking must be 1–31 nights | Choose check-in March 1, 2027 and checkout March 2, 2027 for one guest. Assume the night is available. | The booking is valid for one night. Total cost is **$250** ($200 night + $50 cleaning). |
+| A booking can have at most 12 guests | Select 13 guests for an otherwise valid two-night stay. | The system shows an **invalid booking** error and does not accept the reservation. |
+| Guests above five cost $25 extra per night | Book March 1–3, 2027 for 6 guests, assuming both nights are available. | Total cost is **$500**: $400 for two nights + $50 extra-guest charge + $50 cleaning. |
+| Check-in must occur before checkout | Enter check-in March 10, 2027 and checkout March 10, 2027. | The system shows an **invalid booking** error because the dates are equal. |
+| Every booked night must be available | Attempt March 10–12, 2027 when March 11 is unavailable. | The system shows an **unavailable** error and does not accept the reservation. |
 
-**Review required:** These six example ideas were AI-assisted. The instructions require at least five ideas you personally created *before* using an LLM. Replace this table with your own ideas; I cannot honestly certify these as independently human-generated.
+**Student review:** Check these ideas against the requirements and rewrite or replace them with the ideas you independently developed if your instructor requires a record of your pre-AI work.
 
 ## Step 2 — General prompt and complete AI response
 
