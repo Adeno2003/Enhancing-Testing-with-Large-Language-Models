@@ -21,7 +21,7 @@
 
 All sample dates below are hypothetical and assume availability only when explicitly stated. The requirements do not specify exact error wording, tax, payment, authentication, or how the UI displays confirmation.
 
-## Step 1 — Initial test ideas
+## Step 1 — Initial test ideas (review and replace with your own pre-LLM ideas)
 
 | Requirement | Input or action | Expected result |
 |---|---|---|
@@ -32,7 +32,7 @@ All sample dates below are hypothetical and assume availability only when explic
 | Check-in order | Check in 2027-04-05; check out 2027-04-04 | Invalid booking error. |
 | Availability | Ask for a stay that includes a night known to be unavailable | Unavailable error; reservation not accepted. |
 
-These are example initial test ideas. Update them to reflect the tests you developed before using the LLM.
+**Review required:** These six example ideas were AI-assisted. The instructions require at least five ideas you personally created *before* using an LLM. Replace this table with your own ideas; I cannot honestly certify these as independently human-generated.
 
 ## Step 2 — General prompt and complete AI response
 
@@ -134,7 +134,7 @@ The **contextual prompt** produced more useful tests because it supplied exact r
 
 A weakness of the general response was that it **invented email confirmation and cancellation**. A weakness remaining in the contextual response is that its availability assumptions need controlled test data before execution.
 
-An AI-suggested test worth adding was checking **5 versus 6 guests**, where the extra-person fee begins. One useful test from the initial draft that the contextual response did not include directly was a **7-guest, 3-night stay totaling $800**.
+An AI-suggested test worth adding was checking **5 versus 6 guests**, where the extra-person fee begins. One idea in the Step 1 example table that the contextual response did not include directly was a **7-guest, 3-night stay totaling $800**. Replace this comparison with a genuinely independent idea if you created one before consulting an LLM.
 
 ## Step 6 — Final reviewed test-case drafts
 
@@ -142,18 +142,18 @@ An AI-suggested test worth adding was checking **5 versus 6 guests**, where the 
 
 | Test case ID | Requirement | Preconditions | Inputs or actions | Expected result | Source |
 |---|---|---|---|---|---|
-| TC-01 | At least 1 night; basic price; cleaning fee | March 1 available | 2027-03-01 to 2027-03-02; 1 guest | Valid booking for 1 night; **$250** total | LLM suggestion, reviewed |
-| TC-02 | At most 31 nights | All of March available | 2027-03-01 to 2027-04-01; 5 guests | Valid 31-night booking; **$6,250** | LLM suggestion, reviewed |
-| TC-03 | Maximum 31 nights | Availability not material | 2027-03-01 to 2027-04-02; 2 guests | Invalid booking error for 32 nights; no accepted reservation | LLM suggestion, reviewed |
-| TC-04 | Maximum 12 guests; per-extra-guest pricing | March 1–3 available | 2027-03-01 to 2027-03-04; 12 guests | Valid; **$1,175** | LLM suggestion, reviewed |
-| TC-05 | More than 12 guests invalid | Availability not material | 2027-03-01 to 2027-03-03; 13 guests | Invalid booking error; no accepted reservation | LLM suggestion, reviewed |
-| TC-06 | Extra guest fee starts above 5 | Two separate clean fixtures; March 1–2 available in both | Case A: 5 guests, 2027-03-01 to 2027-03-03. Reset fixture. Case B: same dates, 6 guests | Case A **$450**; Case B **$500** (extra $25 per night) | LLM suggestion, revised |
-| TC-07 | Checkout day is excluded | March 10–11 available | 2027-03-10 to 2027-03-12; 2 guests | Valid, **2 nights**; **$450**, not $650 | LLM suggestion, reviewed |
-| TC-08 | Check-in strictly before checkout | Availability not material | 2027-03-10 to 2027-03-10; 2 guests | Invalid booking error; no accepted reservation | LLM suggestion, reviewed |
-| TC-09 | Check-in strictly before checkout | Availability not material | 2027-03-11 to 2027-03-10; 2 guests | Invalid booking error; no accepted reservation | LLM suggestion, reviewed |
-| TC-10 | Every night must be available | Seed March 11 unavailable, March 10 available | 2027-03-10 to 2027-03-12; 2 guests | **Unavailable error**; no accepted reservation | LLM suggestion, revised |
-| TC-11 | At least 1 guest | Availability not material | 2027-03-01 to 2027-03-02; **0 guests** | Invalid booking error; no accepted reservation | LLM suggestion, revised |
-| TC-12 | All dates available, 7-guest price | March 1–3 available | 2027-03-01 to 2027-03-04; **7 guests** | Valid; 3 × ($200 + 2 × $25) + $50 = **$800** | LLM suggestion, revised |
+| TC-01 | At least 1 night; basic price; cleaning fee | March 1 available | 2027-03-01 to 2027-03-02; 1 guest | Valid booking for 1 night; **$250** total | AI-generated and verified |
+| TC-02 | At most 31 nights | All of March available | 2027-03-01 to 2027-04-01; 5 guests | Valid 31-night booking; **$6,250** | AI-generated and verified |
+| TC-03 | Maximum 31 nights | Availability not material | 2027-03-01 to 2027-04-02; 2 guests | Invalid booking error for 32 nights; no accepted reservation | AI-generated and verified |
+| TC-04 | Maximum 12 guests; per-extra-guest pricing | March 1–3 available | 2027-03-01 to 2027-03-04; 12 guests | Valid; **$1,175** | AI-generated and verified |
+| TC-05 | More than 12 guests invalid | Availability not material | 2027-03-01 to 2027-03-03; 13 guests | Invalid booking error; no accepted reservation | AI-generated and verified |
+| TC-06 | Extra guest fee starts above 5 | Two separate clean fixtures; March 1–2 available in both | Case A: 5 guests, 2027-03-01 to 2027-03-03. Reset fixture. Case B: same dates, 6 guests | Case A **$450**; Case B **$500** (extra $25 per night) | AI-generated and revised |
+| TC-07 | Checkout day is excluded | March 10–11 available | 2027-03-10 to 2027-03-12; 2 guests | Valid, **2 nights**; **$450**, not $650 | AI-generated and verified |
+| TC-08 | Check-in strictly before checkout | Availability not material | 2027-03-10 to 2027-03-10; 2 guests | Invalid booking error; no accepted reservation | AI-generated and verified |
+| TC-09 | Check-in strictly before checkout | Availability not material | 2027-03-11 to 2027-03-10; 2 guests | Invalid booking error; no accepted reservation | AI-generated and verified |
+| TC-10 | Every night must be available | Seed March 11 unavailable, March 10 available | 2027-03-10 to 2027-03-12; 2 guests | **Unavailable error**; no accepted reservation | AI-generated and revised |
+| TC-11 | At least 1 guest | Availability not material | 2027-03-01 to 2027-03-02; **0 guests** | Invalid booking error; no accepted reservation | AI-generated and revised |
+| TC-12 | All dates available, 7-guest price | March 1–3 available | 2027-03-01 to 2027-03-04; **7 guests** | Valid; 3 × ($200 + 2 × $25) + $50 = **$800** | AI-generated and revised |
 
 **Note:** “Verified” means the expected result was checked against the requirements and calculations, not that a test was executed.
 
